@@ -15,12 +15,15 @@ if (fs.existsSync(envPath)) {
 
 const fallbackSessionSecret = crypto.randomBytes(32).toString('hex');
 const integratedMode = process.env.INTEGRATED_MODE === 'true';
+const nodeEnv = process.env.NODE_ENV || 'development';
+const appUrl =
+  process.env.APP_URL?.trim() || (nodeEnv === 'production' ? '' : 'http://localhost:3000');
 
 export const env = {
   integratedMode,
   port: Number(process.env.PORT) || (integratedMode ? 3000 : 5000),
-  nodeEnv: process.env.NODE_ENV || 'development',
-  appUrl: (process.env.APP_URL || 'http://localhost:3000').replace(/\/+$/, ''),
+  nodeEnv,
+  appUrl: appUrl.replace(/\/+$/, ''),
   mongodbUri: process.env.MONGODB_URI || '',
   sessionSecret: process.env.SESSION_SECRET || fallbackSessionSecret,
   cloudinary: {

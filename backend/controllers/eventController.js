@@ -6,10 +6,17 @@ import { emitEventUpdated, emitToEventRoom, getRoomPresenceSummary } from '../so
 import { generateConfirmToken, generateEventCode } from '../utils/crypto.js';
 
 function getBaseUrl(req) {
+  if (env.appUrl) return env.appUrl;
+  if (env.nodeEnv === 'production') {
+    throw new Error(
+      'APP_URL must be configured with the public frontend origin to generate QR codes.'
+    );
+  }
+
   const host = req.get('x-forwarded-host') || req.get('host');
   const proto = req.get('x-forwarded-proto') || req.protocol || 'http';
   if (host) return `${proto}://${host}`;
-  return env.appUrl;
+  throw new Error('Unable to determine the public frontend URL to generate QR codes.');
 }
 
 export async function listEvents(req, res) {
