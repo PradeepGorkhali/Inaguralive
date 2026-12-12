@@ -71,6 +71,12 @@ async function startServer() {
     res.status(err.status || 500).json({ error: err.message || 'Internal server error' });
   });
 
+  if (!env.integratedMode && env.appUrl) {
+    app.get(['/inaugurate/:eventCode', '/presentation/:eventCode'], (req, res) => {
+      res.redirect(302, `${env.appUrl}${req.originalUrl}`);
+    });
+  }
+
   const httpServer = http.createServer(app);
   initSocket(httpServer);
 
