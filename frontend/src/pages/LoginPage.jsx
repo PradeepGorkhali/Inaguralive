@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
-import { isFirebaseClientConfigured } from '../services/firebaseClient.js';
 
 export function LoginPage() {
   const navigate = useNavigate();
-  const { user, bootstrapStatus, login, bootstrapAdmin, loginWithFirebase } = useAuth();
+  const { user, bootstrapStatus, login, bootstrapAdmin } = useAuth();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -52,21 +51,6 @@ export function LoginPage() {
       setSubmitting(false);
     }
   };
-
-  const handleFirebaseGoogle = async () => {
-    setError('');
-    setSubmitting(true);
-    try {
-      await loginWithFirebase();
-      navigate('/admin', { replace: true });
-    } catch (err) {
-      setError(err.message || 'Firebase authentication failed');
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const firebaseAvailable = isFirebaseClientConfigured() && bootstrapStatus.firebaseEnabled;
 
   return (
     <div className="min-h-[calc(100vh-140px)] flex items-center justify-center px-6 py-14">
@@ -177,26 +161,6 @@ export function LoginPage() {
               {submitting ? 'Signing In...' : 'Sign In'}
             </button>
           </form>
-        )}
-
-        {firebaseAvailable ? (
-          <div className="pt-4 border-t border-slate-200 dark:border-slate-800">
-            <button
-              type="button"
-              onClick={handleFirebaseGoogle}
-              disabled={submitting}
-              className="w-full py-2.5 px-4 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 disabled:opacity-60"
-            >
-              {submitting ? 'Signing In...' : 'Continue with Google'}
-            </button>
-          </div>
-        ) : (
-          <p
-            role="status"
-            className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200"
-          >
-            Google sign-in is unavailable. Please contact the site administrator.
-          </p>
         )}
 
         <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
