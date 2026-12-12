@@ -1,23 +1,9 @@
-import { env } from '../config/env.js';
 import { ensureOrgAccess } from '../middleware/auth.js';
 import { dataStore } from '../services/dataStore.js';
 import { buildGuestInauguratePath, generateQrAssets } from '../services/qrService.js';
 import { emitEventUpdated, emitToEventRoom, getRoomPresenceSummary } from '../socket/inaugurationSocket.js';
 import { generateConfirmToken, generateEventCode } from '../utils/crypto.js';
-
-function getBaseUrl(req) {
-  if (env.appUrl) return env.appUrl;
-  if (env.nodeEnv === 'production') {
-    throw new Error(
-      'APP_URL must be configured with the public frontend origin to generate QR codes.'
-    );
-  }
-
-  const host = req.get('x-forwarded-host') || req.get('host');
-  const proto = req.get('x-forwarded-proto') || req.protocol || 'http';
-  if (host) return `${proto}://${host}`;
-  throw new Error('Unable to determine the public frontend URL to generate QR codes.');
-}
+import { getPublicAppUrl } from '../utils/publicUrl.js';
 
 export async function listEvents(req, res) {
   try {
@@ -245,7 +231,7 @@ export async function getEventQrAssets(req, res) {
       return res.status(403).json({ error: 'Access denied.' });
     }
 
-    const baseUrl = getBaseUrl(req);
+    const baseUrl = getPublicAppUrl(req);
     const guestUrl = `${baseUrl}${buildGuestInauguratePath(event.eventCode, event.confirmToken)}`;
     const presentationUrl = `${baseUrl}/presentation/${event.eventCode}`;
     const qr = await generateQrAssets(guestUrl);

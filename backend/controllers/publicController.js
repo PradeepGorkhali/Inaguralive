@@ -1,15 +1,8 @@
-import { env } from '../config/env.js';
 import { dataStore } from '../services/dataStore.js';
 import { buildGuestInauguratePath, generateQrAssets } from '../services/qrService.js';
 import { emitEventUpdated, emitToEventRoom } from '../socket/inaugurationSocket.js';
 import { hashPassword } from '../utils/crypto.js';
-
-function getBaseUrl(req) {
-  const host = req.get('x-forwarded-host') || req.get('host');
-  const proto = req.get('x-forwarded-proto') || req.protocol || 'http';
-  if (host) return `${proto}://${host}`;
-  return env.appUrl;
-}
+import { getPublicAppUrl } from '../utils/publicUrl.js';
 
 function toPublicEvent(event, includeQrUrl = false) {
   if (!event) return null;
@@ -64,7 +57,7 @@ export async function getPresentationEvent(req, res) {
       return res.status(404).json({ error: 'Inauguration event not found.' });
     }
 
-    const baseUrl = getBaseUrl(req);
+    const baseUrl = getPublicAppUrl(req);
     const guestUrl = `${baseUrl}${buildGuestInauguratePath(event.eventCode, event.confirmToken)}`;
     const qr = await generateQrAssets(guestUrl);
 
@@ -351,7 +344,7 @@ export async function registerOrganization(req, res) {
 }
 
 export function downloadIosAppProfile(req, res) {
-  const baseUrl = getBaseUrl(req);
+  const baseUrl = getPublicAppUrl(req);
   const safeHost = baseUrl.replace(/^https?:\/\//, '').replace(/[^a-zA-Z0-9.-]/g, '');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

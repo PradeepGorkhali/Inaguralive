@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   ExternalLink,
   Flame,
-  Monitor,
   Play,
   QrCode,
   RotateCcw,
@@ -16,7 +15,6 @@ import {
 import { BannerRevealStage } from '../components/BannerRevealStage.jsx';
 import { CeremonialOilLamp } from '../components/CeremonialOilLamp.jsx';
 import { HeroCeremonyAnimation } from '../components/HeroCeremonyAnimation.jsx';
-import { ResilientImage } from '../components/ResilientImage.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { apiRequest } from '../services/api.js';
 import {
@@ -354,91 +352,9 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Public Ceremony Showcase */}
+      {/* Security Assurance Callout */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <h2 className="font-display text-3xl font-bold text-[#0B1D3A] dark:text-white">
-              Recent Civic Ceremonies
-            </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-              Permanent digital inauguration records and active smartboard ceremonies.
-            </p>
-          </div>
-          <Link
-            to="/how-it-works"
-            className="text-sm font-semibold text-[#0B1D3A] dark:text-[#F3D26A] hover:underline inline-flex items-center gap-1"
-          >
-            View complete workflow
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {showcaseEvents.slice(0, 3).map((evt) => (
-            <div
-              key={evt._id}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] overflow-hidden flex flex-col"
-            >
-              <div className="aspect-video bg-[#0B1D3A] overflow-hidden">
-                {evt.status === 'Completed' ? (
-                  <ResilientImage
-                    src={evt.bannerImage?.url}
-                    alt={evt.eventTitle}
-                    fallbackTitle={evt.eventTitle}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-white bg-gradient-to-br from-[#0B1D3A] to-[#163361]">
-                    <Monitor className="w-8 h-8 text-[#F3D26A] mb-2" />
-                    <div className="text-xs font-medium text-[#F3D26A]">
-                      Banner Sealed Until Inauguration
-                    </div>
-                  </div>
-                )}
-              </div>
-              <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                    <span>{evt.organizationName}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-medium text-[#8C650D] dark:text-[#F3D26A]">
-                      {evt.status}
-                    </span>
-                  </div>
-                  <h3 className="font-semibold text-base text-slate-900 dark:text-white leading-snug">
-                    {evt.eventTitle}
-                  </h3>
-                  <div className="text-xs text-slate-600 dark:text-slate-400">
-                    Chief Guest: {evt.chiefGuest?.name}
-                  </div>
-                </div>
-
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                  <span className="font-mono-tabular text-slate-500">{evt.eventCode}</span>
-                  {evt.status === 'Completed' ? (
-                    <Link
-                      to={`/ceremony/${evt.eventCode}`}
-                      className="font-semibold text-[#0B1D3A] dark:text-[#F3D26A] hover:underline"
-                    >
-                      View Public Record
-                    </Link>
-                  ) : (
-                    <Link
-                      to={`/presentation/${evt.eventCode}`}
-                      className="font-semibold text-[#0B1D3A] dark:text-[#F3D26A] hover:underline"
-                    >
-                      Open Stage Screen
-                    </Link>
-                  )}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Security Assurance Callout */}
-        <div className="mt-14 p-8 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="p-8 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-start gap-4">
             <ShieldCheck className="w-8 h-8 text-[#C99A2E] shrink-0 mt-0.5" />
             <div className="space-y-1">
