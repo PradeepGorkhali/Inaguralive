@@ -1,0 +1,8 @@
+{
+  "name": "INAGURA – Digital Inauguration System",
+  "description": "Real-time QR-triggered digital inauguration platform for municipalities, government offices, educational institutions, and public ceremonies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

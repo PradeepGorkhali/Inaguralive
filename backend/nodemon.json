@@ -1,0 +1,6 @@
+{
+  "watch": ["server.js", "config", "controllers", "middleware", "models", "routes", "services", "socket", "utils"],
+  "ext": "js,mjs,json",
+  "ignore": ["node_modules/**", "uploads/**", ".inagura-data/**"],
+  "delay": "250"
+}
